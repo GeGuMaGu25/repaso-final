@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 namespace ChargePoint.ChargingPlatform.u0123456789.Shared.Infrastructure.Persistence.EntityFrameworkCore.Configuration;
 
 /// <summary>
-///     Application database context for the Learning Center Platform
+///     Application database context for the EV Charging Management Platform
 /// </summary>
 /// <param name="options">
 ///     The options for the database context
@@ -33,7 +33,6 @@ public class AppDbContext(DbContextOptions options) : DbContext(options)
     {
         base.OnModelCreating(builder);
 
-        
 
         // General Naming Convention for the database objects
         builder.UseSnakeCaseNamingConvention();
