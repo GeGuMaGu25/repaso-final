@@ -20,4 +20,27 @@ public class UnitOfWork(AppDbContext context) : IUnitOfWork
     {
         await context.SaveChangesAsync(cancellationToken);
     }
+
+    // inheritedDoc
+    public async Task ExecuteInTransactionAsync(Func<Task> operation, CancellationToken cancellationToken = default)
+    {
+        // Join the transaction in progress, if any
+        if (context.Database.CurrentTransaction is not null)
+        {
+            await operation();
+            return;
+        }
+
+        await using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
+        try
+        {
+            await operation();
+            await transaction.CommitAsync(cancellationToken);
+        }
+        catch
+        {
+            await transaction.RollbackAsync(CancellationToken.None);
+            throw;
+        }
+    }
 }
