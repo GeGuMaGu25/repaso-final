@@ -1,5 +1,6 @@
 using ChargePoint.ChargingPlatform.u0123456789.Backbone.Infrastructure.Persistence.EntityFrameworkCore.Configuration.Extensions;
 using ChargePoint.ChargingPlatform.u0123456789.Backbone.Infrastructure.Persistence.EntityFrameworkCore.Seeders;
+using ChargePoint.ChargingPlatform.u0123456789.Charging.Infrastructure.Persistence.EntityFrameworkCore.Configuration.Extensions;
 using ChargePoint.ChargingPlatform.u0123456789.Shared.Infrastructure.Persistence.EntityFrameworkCore.Configuration.Extensions;
 using ChargePoint.ChargingPlatform.u0123456789.Shared.Infrastructure.Persistence.EntityFrameworkCore.Interceptors;
 using Microsoft.EntityFrameworkCore;
@@ -42,6 +43,9 @@ public class AppDbContext(DbContextOptions options) : DbContext(options)
 
         // Backbone Context
         builder.ApplyBackboneConfiguration();
+
+        // Charging Context
+        builder.ApplyChargingConfiguration();
 
 
         // General Naming Convention for the database objects

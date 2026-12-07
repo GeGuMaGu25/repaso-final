@@ -65,4 +65,33 @@
     <data name="PublishingError.InternalServerError" xml:space="preserve">
     <value>Ocurrió un error interno inesperado en Publicación.</value>
   </data>
+
+
+    <data name="ChargingError.ChargingStationNotFound" xml:space="preserve">
+    <value>No se encontró la estación de carga especificada.</value>
+  </data>
+    <data name="ChargingError.ChargingStationUnderMaintenance" xml:space="preserve">
+    <value>La estación de carga requiere mantenimiento, por lo que no se puede registrar la sesión de carga.</value>
+  </data>
+    <data name="ChargingError.InvalidSessionStatus" xml:space="preserve">
+    <value>El estado de la sesión debe ser uno de: InProgress, Completed o Cancelled.</value>
+  </data>
+    <data name="ChargingError.InvalidStartedAtFormat" xml:space="preserve">
+    <value>La fecha y hora de inicio debe tener el formato yyyy-MM-dd HH:mm:ss.</value>
+  </data>
+    <data name="ChargingError.StartedAtInFuture" xml:space="preserve">
+    <value>La fecha y hora de inicio no debe ser posterior a la fecha y hora UTC actual.</value>
+  </data>
+    <data name="ChargingError.InvalidEnergyDelivered" xml:space="preserve">
+    <value>La energía entregada en kWh no debe ser negativa.</value>
+  </data>
+    <data name="ChargingError.OperationCancelled" xml:space="preserve">
+    <value>La operación de carga fue cancelada.</value>
+  </data>
+    <data name="ChargingError.DatabaseError" xml:space="preserve">
+    <value>Ocurrió un error de base de datos durante la operación de carga.</value>
+  </data>
+    <data name="ChargingError.InternalServerError" xml:space="preserve">
+    <value>Ocurrió un error interno inesperado en Carga.</value>
+  </data>
 </root>
