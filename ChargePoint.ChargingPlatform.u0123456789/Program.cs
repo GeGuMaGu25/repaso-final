@@ -1,3 +1,9 @@
+using ChargePoint.ChargingPlatform.u0123456789.Backbone.Application.Acl;
+using ChargePoint.ChargingPlatform.u0123456789.Backbone.Application.Internal.QueryServices;
+using ChargePoint.ChargingPlatform.u0123456789.Backbone.Application.QueryServices;
+using ChargePoint.ChargingPlatform.u0123456789.Backbone.Domain.Repositories;
+using ChargePoint.ChargingPlatform.u0123456789.Backbone.Infrastructure.Persistence.EntityFrameworkCore.Repositories;
+using ChargePoint.ChargingPlatform.u0123456789.Backbone.Interfaces.Acl;
 using ChargePoint.ChargingPlatform.u0123456789.Shared.Domain.Repositories;
 using ChargePoint.ChargingPlatform.u0123456789.Shared.Infrastructure.Interfaces.AspNetCore.Configuration;
 using ChargePoint.ChargingPlatform.u0123456789.Shared.Infrastructure.Mediator.Cortex.Configuration;
@@ -62,6 +68,11 @@ builder.Services.AddOpenApi();
 // Shared Bounded Context
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddScoped<DispatchDomainEventsInterceptor>();
+
+// Backbone Bounded Context
+builder.Services.AddScoped<IChargingStationRepository, ChargingStationRepository>();
+builder.Services.AddScoped<IChargingStationQueryService, ChargingStationQueryService>();
+builder.Services.AddScoped<IBackboneContextFacade, BackboneContextFacade>();
 
 // Mediator Configuration
 
