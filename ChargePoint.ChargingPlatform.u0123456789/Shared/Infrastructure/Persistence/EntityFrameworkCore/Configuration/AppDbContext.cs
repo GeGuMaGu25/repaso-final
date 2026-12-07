@@ -1,3 +1,5 @@
+using ChargePoint.ChargingPlatform.u0123456789.Backbone.Infrastructure.Persistence.EntityFrameworkCore.Configuration.Extensions;
+using ChargePoint.ChargingPlatform.u0123456789.Backbone.Infrastructure.Persistence.EntityFrameworkCore.Seeders;
 using ChargePoint.ChargingPlatform.u0123456789.Shared.Infrastructure.Persistence.EntityFrameworkCore.Configuration.Extensions;
 using ChargePoint.ChargingPlatform.u0123456789.Shared.Infrastructure.Persistence.EntityFrameworkCore.Interceptors;
 using Microsoft.EntityFrameworkCore;
@@ -17,6 +19,11 @@ public class AppDbContext(DbContextOptions options) : DbContext(options)
     {
         // Apply audit timestamp interceptor for all IAuditableEntity implementations
         builder.AddInterceptors(new AuditableEntityInterceptor());
+
+        // Seed the initial charging stations asynchronously when the database is migrated
+        builder.UseAsyncSeeding(async (context, _, cancellationToken) =>
+            await context.SeedChargingStationsAsync(cancellationToken));
+
         base.OnConfiguring(builder);
     }
 
@@ -32,6 +39,9 @@ public class AppDbContext(DbContextOptions options) : DbContext(options)
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
+
+        // Backbone Context
+        builder.ApplyBackboneConfiguration();
 
 
         // General Naming Convention for the database objects
