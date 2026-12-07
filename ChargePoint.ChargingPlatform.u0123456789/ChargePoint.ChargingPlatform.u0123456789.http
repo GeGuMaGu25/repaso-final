@@ -1,0 +1,6 @@
+@ChargePoint.ChargingPlatform.u0123456789_HostAddress = http://localhost:5226
+
+GET {{ChargePoint.ChargingPlatform.u0123456789_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
