@@ -1,6 +1,19 @@
 @ChargePoint.ChargingPlatform.u0123456789_HostAddress = http://localhost:5226
 
-GET {{ChargePoint.ChargingPlatform.u0123456789_HostAddress}}/weatherforecast/
+GET {{ChargePoint.ChargingPlatform.u0123456789_HostAddress}}/api/v1/charging-stations
 Accept: application/json
+
+###
+
+POST {{ChargePoint.ChargingPlatform.u0123456789_HostAddress}}/api/v1/charging-sessions
+Content-Type: application/json
+Accept-Language: en-US
+
+{
+  "stationId": 1,
+  "energyDeliveredInKwh": 18.5,
+  "sessionStatus": "InProgress",
+  "startedAt": "2026-12-07 10:30:00"
+}
 
 ###
